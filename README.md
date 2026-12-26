@@ -33,6 +33,23 @@ This saves the current theme, wallpaper and appearance settings under
 It suppresses theme mirroring to other machines for that invocation. It preserves user
 fonts, sizes, layouts, keybindings, monitor settings and transparency preferences.
 
+## Locked-group colours
+
+The local installer above also installs a shared user template at
+`~/.config/omarchy/themed/hyprland.lua.tpl`. Run it once to enable white locked-group
+bars and borders in both Basedcode themes. Their existing 40% opacity is retained;
+text colours, fonts, unlocked groups and locking behaviour are unchanged.
+
+A plain `omarchy theme install` cannot install this integration: Omarchy intentionally
+regenerates executable theme files. Use `python scripts/install.py --apply` from a
+trusted source checkout for the complete setup. Other themes do not opt into the
+white indicators and retain their own settings.
+
+Existing user template content is preserved. Reinstallation updates the same marked
+block rather than adding duplicates. The printed backup contains the original template;
+`scripts/rollback.py` restores it too. Rollback stops if the template was subsequently
+edited, so those edits cannot be silently overwritten.
+
 ## Wallpaper and rollback
 
 Choose motion or still in the background picker, or run:

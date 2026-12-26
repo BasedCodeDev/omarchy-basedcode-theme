@@ -22,3 +22,16 @@ is claimed. Historical captures and benchmark results are excluded from current 
 
 No real password authentication, suspend/resume, or privileged polkit action was
 tested. User configuration, layouts, monitor scaling and fonts are preserved.
+
+## White locked groups (2026-12-26)
+
+Validated on Omarchy 4.6.3-1. `scripts/check_locked_groups.py` exercises the
+real native template generator and generated Lua for this palette and stock
+Catppuccin, plus repeated installation, custom template preservation, rollback,
+and refusal to overwrite edits made after installation. `scripts/validate.py`,
+`scripts/check_apps.py` and `scripts/check_rollback.py` pass.
+
+All four live locked-group colour options report `66ffffff` after applying
+Basedcode, with no Hyprland configuration errors. Text settings remain unchanged.
+The theme token changes only locked bars and borders; the template retains alpha
+`66` (40%). The user template is shared by both theme installers.

@@ -31,3 +31,6 @@ bright_blue = "#CCD0EB"
 bright_magenta = "#DEB0E5"
 hyprland_active_border = "#D7A4E2"
 hyprland_inactive_border = "#896397"
+
+# White locked-group indicators; template retains the existing 40% opacity.
+basedcode_locked_group = "#FFFFFF"

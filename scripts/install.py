@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install locally with a timestamped rollback record; --apply selects the theme."""
 import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess
+from locked_groups import install as install_locked_groups
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--apply',action='store_true'); args=ap.parse_args()
@@ -18,6 +19,7 @@ def main():
         desktop[key]=subprocess.check_output(['gsettings','get','org.gnome.desktop.interface',key],text=True).strip()
     record={'schema_version':2,'installed_theme':'basedcode','previous_theme_identity':previous,'previous_theme':previous,'previous_background':str(original_background),'saved_background':str(background),'protected_sha256':hashes,'desktop_settings':desktop}
     (backup/'rollback.json').write_text(json.dumps(record,indent=2)+'\n')
+    install_locked_groups(home,backup)
     target=home/'.config/omarchy/themes/basedcode'
     if target.exists() or target.is_symlink():
         if target.is_symlink():
