@@ -31,7 +31,7 @@ Catppuccin, plus repeated installation, custom template preservation, rollback,
 and refusal to overwrite edits made after installation. `scripts/validate.py`,
 `scripts/check_apps.py` and `scripts/check_rollback.py` pass.
 
-All four live locked-group colour options report `66ffffff` after applying
+All four live locked-group colour options report `40ffffff` after applying
 Basedcode, with no Hyprland configuration errors. Text settings remain unchanged.
-The theme token changes only locked bars and borders; the template retains alpha
-`66` (40%). The user template is shared by both theme installers.
+The theme token changes only locked bars and borders; the template uses alpha
+`40` (25%). The user template is shared by both theme installers.

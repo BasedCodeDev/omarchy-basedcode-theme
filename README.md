@@ -37,7 +37,7 @@ fonts, sizes, layouts, keybindings, monitor settings and transparency preference
 
 The local installer above also installs a shared user template at
 `~/.config/omarchy/themed/hyprland.lua.tpl`. Run it once to enable white locked-group
-bars and borders in both Basedcode themes. Their existing 40% opacity is retained;
+bars and borders in both Basedcode themes. They use a softer 25% opacity;
 text colours, fonts, unlocked groups and locking behaviour are unchanged.
 
 A plain `omarchy theme install` cannot install this integration: Omarchy intentionally

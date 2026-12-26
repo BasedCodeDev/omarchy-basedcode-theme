@@ -57,10 +57,10 @@ local normal = calls[1]
 assert(normal.group.col.border_locked_active == nil)
 if #calls == 2 then
  local g = calls[2].group
- assert(g.col.border_locked_active == "rgba(FFFFFF66)")
- assert(g.col.border_locked_inactive == "rgba(FFFFFF66)")
- assert(g.groupbar.col.locked_active == "rgba(FFFFFF66)")
- assert(g.groupbar.col.locked_inactive == "rgba(FFFFFF66)")
+ assert(g.col.border_locked_active == "rgba(FFFFFF40)")
+ assert(g.col.border_locked_inactive == "rgba(FFFFFF40)")
+ assert(g.groupbar.col.locked_active == "rgba(FFFFFF40)")
+ assert(g.groupbar.col.locked_inactive == "rgba(FFFFFF40)")
  local count = 0
  for _ in pairs(g.groupbar) do count = count + 1 end
  assert(count == 1)

@@ -8,9 +8,9 @@ BEGIN = '-- BEGIN BASEDCODE LOCKED GROUPS\n'
 END = '-- END BASEDCODE LOCKED GROUPS\n'
 BLOCK = BEGIN + '''do
   local colour = {{ hypr_gradient basedcode_locked_group disabled }}
-  -- Only these palettes opt in. Keep Hyprland's existing 0x66 alpha.
+  -- Only these palettes opt in. Use a softer 25% opacity for locked indicators.
   if type(colour) == "string" and colour:match("^#%x%x%x%x%x%x$") then
-    local locked = "rgba(" .. colour:sub(2) .. "66)"
+    local locked = "rgba(" .. colour:sub(2) .. "40)"
     hl.config({ group = {
       col = { border_locked_active = locked, border_locked_inactive = locked },
       groupbar = { col = { locked_active = locked, locked_inactive = locked } },
