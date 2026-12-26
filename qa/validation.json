@@ -1,5 +1,5 @@
 {
-  "omarchy": "4.5.0-3",
+  "omarchy": "4.6.3-1",
   "generated_files": [
     "alacritty.toml",
     "btop.theme",
@@ -11,6 +11,8 @@
     "ghostty.conf",
     "gum_env.lua",
     "helix.toml",
+    "herdr-app.json",
+    "herdr.toml",
     "hermes.yaml",
     "hyprland-preview-share-picker.css",
     "hyprland.lua",
@@ -20,6 +22,7 @@
     "neovim.lua",
     "obsidian.css",
     "pi.json",
+    "qtengine.colors",
     "shell.bar.toml",
     "shell.controls.toml",
     "shell.launcher.toml",
@@ -30,6 +33,7 @@
     "shell.popups.toml",
     "shell.toml",
     "shell.tooltip.toml",
+    "t3code.css",
     "t3code.json",
     "vscode-theme.json"
   ],
@@ -518,6 +522,7 @@
         "codec_name": "h264",
         "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
         "profile": "High",
+        "level": 40,
         "codec_type": "video",
         "codec_tag_string": "avc1",
         "codec_tag": "0x31637661",
@@ -528,7 +533,6 @@
         "coded_height": 1080,
         "has_b_frames": 2,
         "pix_fmt": "yuv420p",
-        "level": 40,
         "chroma_location": "left",
         "field_order": "progressive",
         "is_avc": "true",

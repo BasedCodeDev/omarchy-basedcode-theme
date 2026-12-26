@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Restore current or pre-rename backups without confusing the two theme identities."""
 import argparse,json,os,pathlib,shutil,subprocess
+from locked_groups import restore as restore_locked_groups
 LEGACY={'basedcode':'basedcode-dark','basedcode-light':'basedcode'}
 def resolve_record(record,backup):
     old=record['previous_theme']
@@ -19,6 +20,7 @@ def resolve_record(record,backup):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('backup',type=pathlib.Path);args=ap.parse_args()
     record=json.loads((args.backup/'rollback.json').read_text())
+    restore_locked_groups(pathlib.Path.home(),args.backup)
     name,previous,link=resolve_record(record,args.backup)
     target=pathlib.Path.home()/'.config/omarchy/themes'/name
     if previous is not None or link is not None:

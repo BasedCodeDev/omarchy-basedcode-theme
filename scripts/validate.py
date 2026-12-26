@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the installed Omarchy generator with an isolated subprocess home."""
 import configparser, hashlib, json, os, pathlib, re, shutil, subprocess, tempfile, tomllib
+from locked_groups import install as install_locked_groups
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def luminance(h):
     cs=[int(h[i:i+2],16)/255 for i in (1,3,5)]
@@ -14,7 +15,8 @@ def main():
     for k,v in c.items():
         assert k=='mode' or re.fullmatch(r'#[0-9a-fA-F]{6}',v),(k,v)
     official=tomllib.loads(pathlib.Path('/usr/share/omarchy/themes/catppuccin/colors.toml').read_text())
-    assert set(official)<=set(c)
+    # Stock icon_mark is an optional icon override, not a required palette role.
+    assert set(official)-{'icon_mark'}<=set(c)
     checks=[]
     def check(label,fg,bg,minimum=4.5):
         ratio=contrast(fg,bg); checks.append({'name':label,'foreground':fg,'background':bg,'ratio':round(ratio,2),'minimum':minimum})
@@ -36,6 +38,8 @@ def main():
         stage.mkdir(parents=True)
         for f in (ROOT/'theme').glob('*'):
             if f.is_file(): shutil.copy2(f,stage/f.name)
+        backup=isolated/'template-backup'; backup.mkdir()
+        install_locked_groups(isolated,backup)
         env=dict(os.environ, HOME=temp, XDG_CONFIG_HOME=str(isolated/'.config'),XDG_STATE_HOME=str(isolated/'.local/state'),OMARCHY_PATH='/usr/share/omarchy')
         result=subprocess.run(['/usr/share/omarchy/bin/omarchy-theme-set-templates'],env=env,capture_output=True,text=True)
         assert result.returncode==0,result.stderr
